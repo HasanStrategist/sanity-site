@@ -95,6 +95,14 @@ function tint(rgb: RGB, amount: number): RGB {
   return rgb.map((c) => Math.round(c + (255 - c) * amount)) as RGB
 }
 
+/** Neutral light grey behind the "Light" footer. */
+const FOOTER_GREY: RGB = [238, 240, 242] // #EEF0F2
+
+/** Light footer grey with a touch of the brand colour (amount: 0 = grey, 1 = brand). */
+function footerMix(rgb: RGB, amount: number): RGB {
+  return rgb.map((c, i) => Math.round(FOOTER_GREY[i] * (1 - amount) + c * amount)) as RGB
+}
+
 function luminance([r, g, b]: RGB): number {
   const f = (c: number) => {
     const v = c / 255
@@ -176,6 +184,8 @@ export function buildThemeCss(theme: ThemeSettings | undefined): string {
     '--brand-gradient': str(shade(p, 0.08)),
     '--brand-soft': str(tint(p, 0.9)),
     '--on-primary': onColor(p),
+    '--footer-tint': str(footerMix(p, 0.09)),
+    '--footer-border': str(footerMix(p, 0.2)),
     '--accent': str(a),
     '--accent-dark': str(shade(a, -0.08)),
     '--on-accent': onColor(a),
